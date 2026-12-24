@@ -40,6 +40,7 @@ header h1 small{display:block;font:clamp(13px,1.1vw,20px) 'Jua';color:#ffe3c2}
   <div class="legend" id="legend"></div>
   <div class="tools">
     <div class="round" id="roundLbl">Round 1</div>
+    <button class="tb" id="endBtn" title="라운드 끝내기 End round" aria-label="라운드 끝내기" style="width:auto;aspect-ratio:auto;padding:0 .6em;font-size:clamp(13px,1.05vw,20px);font-weight:700;line-height:1.05">🏁 End<br><span class="kr" style="font-size:.8em">라운드 끝</span></button>
     <button class="tb" id="undoBtn" title="되돌리기 Undo" aria-label="되돌리기">↶</button>
     <button class="tb" id="setBtn" title="설정 Settings" aria-label="설정">⚙</button>
     <button class="tb" id="fsBtn" title="전체 화면 Full screen" aria-label="전체 화면">⛶</button>
@@ -309,6 +310,7 @@ box.addEventListener('click',e=>{
   else if(k==='next')finishTurn();
   else if(k==='round'){hide();nextRound()}
   else if(k==='close')hide();
+  else if(k==='endnow'){snap();S.done=true;save();render();roundEnd()}
   else if(k==='new'){hide();newGame()}
   else if(k==='saveset')applySettings();
   else if(k==='reset'){cfg.texts=DEF.map(d=>d[0]);settings()}
@@ -341,6 +343,7 @@ function collect(){
 }
 function applySettings(){collect();box.classList.remove('set');hide();newGame()}
 $('#setBtn').onclick=settings;
+$('#endBtn').onclick=()=>{if(S.done)return roundEnd();show(`<div class="resmsg">🏁 End this round?<small>아직 ${S.board.filter(b=>!b.open).length}장이 남았어요. 지금 라운드를 끝낼까요?</small></div><div class="row"><button class="btn go" data-k="endnow">Yes, end<small>네, 끝내기</small></button><button class="btn" data-k="close">No<small>계속하기</small></button></div>`)};
 ov.addEventListener('transitionend',()=>{});
 const obs=new MutationObserver(()=>{if(!ov.classList.contains('show'))box.classList.remove('set')});obs.observe(ov,{attributes:true});
 
